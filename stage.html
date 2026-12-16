@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에벤에셀 돌 쌓기 · 화면</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<script src="qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#070d1c;overflow:hidden;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#f4efe6;-webkit-font-smoothing:antialiased;word-break:keep-all;cursor:default}
+.serif{font-family:"Noto Serif KR","AppleMyungjo",serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#0a1428}
+#photo{position:absolute;left:300px;top:0;width:1620px;height:1080px;object-fit:cover;filter:saturate(.9) brightness(.78)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0a1428 0%,#0a1428 22%,rgba(10,20,40,.82) 38%,rgba(10,20,40,.35) 56%,rgba(10,20,40,.55) 66%,rgba(10,20,40,.92) 74%,#0a1428 100%),linear-gradient(180deg,rgba(10,20,40,.0) 60%,rgba(10,20,40,.85) 100%)}
+#halo{position:absolute;left:1180px;top:540px;width:0;height:0}
+#halo i{position:absolute;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.55) 0%,rgba(255,190,110,.18) 30%,rgba(255,190,110,0) 65%);opacity:0;transition:opacity 1.5s;mix-blend-mode:screen}
+#xl{position:absolute;left:1084.69px;top:413.44px;width:189.84px;height:206.72px;opacity:.06;transition:opacity 1.5s,filter 1.5s}
+#xl.full{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35) drop-shadow(0 0 14px rgba(255,214,140,.9))}}
+/* 왼쪽 */
+.L{position:absolute;left:110px;top:92px;width:600px}
+.L .logo{height:46px}
+.eyebrow{font-size:17px;letter-spacing:.34em;color:#d8b46a;font-weight:700}
+.L .eyebrow{margin-top:70px}
+.L h1{font-size:88px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-top:18px}
+.L .verse{margin-top:24px;padding-left:18px;border-left:3px solid #d8b46a;font-size:23px;line-height:1.55;color:rgba(244,239,230,.82)}
+.L .verse small{display:block;font-size:17px;color:rgba(244,239,230,.55);margin-top:4px;font-family:Pretendard,sans-serif}
+.qr{position:absolute;left:110px;top:640px;display:flex;gap:30px;align-items:center}
+.qr .box{width:300px;height:300px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.qr canvas{width:256px;height:256px;display:block;image-rendering:pixelated}
+.qr .tx{width:290px}
+.qr .tx b{display:block;font-size:30px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+.qr .tx p{font-size:19px;color:rgba(244,239,230,.62);margin-top:14px;line-height:1.5}
+.qr .tx .url{margin-top:18px;font-size:19px;color:#9fd3f3;font-weight:600;letter-spacing:.01em}
+/* 오른쪽 */
+.R{position:absolute;right:96px;top:84px;width:560px;bottom:84px;display:flex;flex-direction:column}
+.panel{background:rgba(10,20,40,.62);border:1px solid rgba(244,239,230,.12);border-radius:24px;padding:30px 34px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.tot .h{display:flex;justify-content:space-between;align-items:flex-end}
+.tot .k{font-size:19px;letter-spacing:.02em;color:#d8b46a;font-weight:700}
+.tot .n{font-size:84px;font-weight:200;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:12px}
+.tot .n small{font-size:28px;color:rgba(244,239,230,.5);font-weight:300;margin-left:8px;letter-spacing:0}
+.tot .pl{font-size:19px;color:rgba(244,239,230,.62);text-align:right;line-height:1.5}
+.tot .pl b{display:block;font-size:40px;color:#f4efe6;font-weight:300;font-variant-numeric:tabular-nums}
+#wall{display:block;margin-top:22px;width:492px;height:190px}
+.rank{margin-top:22px;flex:1;display:flex;flex-direction:column;min-height:0}
+.rank .k{font-size:19px;letter-spacing:.02em;color:#d8b46a;font-weight:700;display:flex;justify-content:space-between}
+.rank .k span{letter-spacing:0;color:rgba(244,239,230,.5);font-weight:500;font-size:16px}
+.rows{margin-top:12px;overflow:hidden}
+.row{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid rgba(244,239,230,.08);font-size:25px;transition:background .6s}
+.row i{font-style:normal;width:30px;color:#d8b46a;font-weight:700;font-variant-numeric:tabular-nums;font-size:22px}
+.row b{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:300;font-size:28px}
+.row em small{font-size:16px;color:rgba(244,239,230,.5);margin-left:3px}
+.row.up{background:rgba(216,180,106,.16)}
+.row.r1 b,.row.r1 em{color:#ffe0a0}
+.empty{font-size:21px;color:rgba(244,239,230,.45);padding:16px 0;line-height:1.5}
+.luck{margin-top:auto;padding-top:16px;border-top:1px solid rgba(244,239,230,.1);display:flex;align-items:center;gap:16px;font-size:19px;color:rgba(244,239,230,.7);line-height:1.45}
+.luck b{font-size:15px;letter-spacing:.2em;color:#d8b46a;font-weight:700;white-space:nowrap}
+.feed{margin-top:14px;font-size:20px;color:rgba(244,239,230,.6);min-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed b{color:#f4efe6;font-weight:600}
+.badge{position:absolute;left:110px;top:36px;font-size:16px;padding:7px 14px;border-radius:20px;background:rgba(192,57,43,.85);display:none;font-weight:600}
+/* 목표 달성 */
+.L,.qr,.R,.badge{transition:opacity 1.2s}
+#stage.celeb .L,#stage.celeb .qr,#stage.celeb .R{opacity:0}
+#stage.celeb #photo{filter:saturate(.95) brightness(.9);transition:filter 2s}
+#done{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:110px;background:linear-gradient(180deg,rgba(7,13,28,0) 30%,rgba(7,13,28,.88) 72%);opacity:0;pointer-events:none;transition:opacity 1.4s}
+#done.on{opacity:1}
+#done .eyebrow{font-size:24px;letter-spacing:.02em}
+#done h2{font-size:92px;line-height:1.22;font-weight:700;margin-top:28px;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+#done p{font-size:28px;color:rgba(244,239,230,.75);margin-top:30px}
+/* 추첨 */
+#draw{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(22,39,74,.86),rgba(7,13,28,.97) 70%),url(church.jpg) center/cover;display:none;flex-direction:column;align-items:center;padding-top:110px}
+#draw.on{display:flex}
+#draw .logo{position:absolute;left:110px;top:70px;height:40px}
+#draw .eyebrow{font-size:20px}
+#draw h2{font-size:64px;font-weight:700;margin-top:18px}
+.num{font-size:330px;font-weight:200;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:40px;color:#fff}
+.num.hit{color:#ffe0a0;text-shadow:0 0 60px rgba(255,214,140,.55)}
+.who{font-size:70px;font-weight:700;margin-top:18px;min-height:86px;opacity:0;transform:translateY(16px);transition:all .6s}
+.who.on{opacity:1;transform:none}
+.dmsg{font-size:24px;color:rgba(244,239,230,.55);margin-top:24px;min-height:34px}
+.wins{position:absolute;left:110px;right:110px;bottom:70px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.wins span{font-size:24px;padding:10px 20px;border-radius:30px;background:rgba(244,239,230,.08);border:1px solid rgba(244,239,230,.14)}
+.wins span b{color:#ffe0a0;font-variant-numeric:tabular-nums;margin-right:10px;font-weight:600}
+.wins span.void{text-decoration:line-through;opacity:.4}
+/* 카운트다운 */
+#cd{position:absolute;left:50%;top:40px;transform:translateX(-50%);display:none;align-items:center;gap:16px;padding:12px 26px;border-radius:40px;background:rgba(10,20,40,.72);border:1px solid rgba(216,180,106,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:5}
+#cd.on{display:flex}
+#cd span{font-size:20px;color:rgba(244,239,230,.75)}
+#cd b{font-size:40px;font-weight:300;font-variant-numeric:tabular-nums;color:#ffe0a0;letter-spacing:.02em}
+#cd.last{border-color:#ffe0a0;box-shadow:0 0 40px rgba(255,214,140,.35)}
+#cd.last b{font-weight:500}
+/* 시상대 */
+#pod{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 30%,rgba(22,39,74,.82),rgba(7,13,28,.97) 70%),url(church.jpg) center/cover}
+#pod.on{display:flex}
+#pod .logo{position:absolute;left:110px;top:70px;height:40px}
+#pod .eyebrow{margin-top:110px;font-size:20px}
+#pod h2{font-size:64px;font-weight:700;margin-top:16px}
+.stands{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:36px}
+.stand{width:340px;display:flex;flex-direction:column;align-items:center}
+.stand .nm{font-size:40px;font-weight:700;text-align:center;opacity:0;transform:translateY(20px);transition:all .8s}
+.stand .sc2{font-size:26px;color:rgba(244,239,230,.7);margin-top:6px;opacity:0;transition:opacity .8s}
+.stand .col{margin-top:22px;width:100%;background:linear-gradient(180deg,#efe6d4,#d6c7aa);border-radius:6px 6px 0 0;position:relative;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);overflow:hidden;box-shadow:0 -10px 60px rgba(255,214,140,.15)}
+.stand .col:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='120'><g stroke='%23a8977a' stroke-opacity='.55' stroke-width='2'><line x1='0' y1='59' x2='240' y2='59'/><line x1='0' y1='119' x2='240' y2='119'/><line x1='70' y1='0' x2='70' y2='59'/><line x1='175' y1='0' x2='175' y2='59'/><line x1='25' y1='60' x2='25' y2='119'/><line x1='125' y1='60' x2='125' y2='119'/><line x1='215' y1='60' x2='215' y2='119'/></g></svg>") 0 0/240px 120px}
+.stand .col i{position:absolute;left:0;right:0;top:22px;text-align:center;font-style:normal;font-size:64px;font-weight:300;color:#5a4a2c;font-variant-numeric:tabular-nums}
+.stand.r1 .nm{color:#ffe0a0;font-size:48px}
+.stand.on .nm,.stand.on .sc2{opacity:1;transform:none}
+/* 운영 */
+#ctl{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .4s;z-index:50;font-size:14px}
+#ctl.on{opacity:1}
+#ctl button{font:inherit;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(10,20,40,.85);color:#fff;cursor:pointer}
+#kst{padding:8px 12px;border-radius:10px;background:rgba(10,20,40,.85)}
+#kst.ok{color:#7fe0a8}#kst.no{color:#ff8a80}
+#keybox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#111;padding:28px;border-radius:16px;z-index:60;width:520px;display:none;font-size:16px;line-height:1.6}
+#keybox input{width:100%;font:inherit;padding:10px;margin-top:12px;border:1px solid #ccc;border-radius:8px}
+#keybox button{margin-top:12px;font:inherit;padding:10px 18px;border-radius:8px;border:0;background:#1f3a64;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="photo" src="church.jpg" alt="">
+  <div class="shade"></div>
+  <div id="halo"><i></i></div><img id="xl" src="cross-light.png" alt="">
+  <div class="badge" id="badge">게임 닫힘</div>
+  <div class="L">
+    <img class="logo" src="logo-w.png" alt="세상의빛이레교회">
+    <div class="eyebrow">EBENEZER</div>
+    <h1 class="serif">에벤에셀<br>돌 쌓기</h1>
+    <p class="verse serif">“여호와께서 여기까지<br>우리를 도우셨다”<small>사무엘상 7장 12절</small></p>
+  </div>
+  <div class="qr"><div class="box"><canvas id="qr" width="256" height="256"></canvas></div>
+    <div class="tx"><b>휴대폰 카메라로<br>QR을 비춰 주세요</b><p>이름을 적고 행운 번호를 고른 뒤<br>돌을 쌓으면 됩니다.</p><div class="url">ebenezer.churchhistory.kr</div></div></div>
+  <div class="R">
+    <div class="panel tot">
+      <div class="h"><div><div class="k">함께 쌓은 돌</div><div class="n"><span id="tot">0</span><small>/ <span id="goal">365</span></small></div></div>
+        <div class="pl">참여<b><span id="pl">0</span>명</b></div></div>
+      <canvas id="wall" width="984" height="380"></canvas>
+    </div>
+    <div class="panel rank"><div class="k">개인 순위<span>최고 기록</span></div><div class="rows" id="rows"><div class="empty">QR로 들어와 첫 기록을 남겨 주세요.</div></div>
+      <div class="feed" id="feed"></div><div class="luck"><b>LUCKY DRAW</b><span>행운권은 입장한 분 전원 중에서 뽑습니다.<br>게임 점수와 상관없습니다.</span></div></div>
+  </div>
+  <div id="done"><div class="eyebrow">함께 쌓은 돌 <span id="d-n">365</span>개</div><h2 class="serif">여호와께서 여기까지<br>우리를 도우셨다</h2><p>사무엘상 7장 12절</p></div>
+  <div id="cd"><span>강의 시작까지</span><b id="cdv">05:00</b></div>
+  <div id="pod"><img class="logo" src="logo-w.png" alt=""><div class="eyebrow">EBENEZER AWARDS</div><h2 class="serif">개인 순위 시상</h2>
+    <div class="stands"><div class="stand r2" id="st2"><div class="nm"></div><div class="sc2"></div><div class="col"><i>2</i></div></div><div class="stand r1" id="st1"><div class="nm"></div><div class="sc2"></div><div class="col"><i>1</i></div></div><div class="stand r3" id="st3"><div class="nm"></div><div class="sc2"></div><div class="col"><i>3</i></div></div></div></div>
+  <div id="draw"><img class="logo" src="logo-w.png" alt=""><div class="eyebrow">LUCKY DRAW</div><h2 class="serif">행운권 추첨</h2>
+    <div class="num" id="num">000</div><div class="who" id="who"></div><div class="dmsg" id="dmsg">스페이스 키를 누르면 한 분을 뽑습니다</div><div class="wins" id="wins"></div></div>
+</div>
+<div id="ctl"><span id="kst">열쇠 확인 중</span><button data-a="1">현황 (1)</button><button data-a="2">추첨 (2)</button><button data-a="sp">뽑기 (Space)</button><button data-a="o" id="b-open">게임 닫기 (O)</button><button data-a="t">카운트다운 5분 (T, ↑↓)</button><button data-a="p">시상 (P)</button><button data-a="c">목표 장면 (C)</button><button data-a="g">목표 바꾸기 (G)</button><button data-a="m" id="b-snd">소리 켬 (M)</button><button data-a="f">전체 화면 (F)</button><button data-a="w" style="border-color:rgba(255,138,128,.5);color:#ffb4ac">연습 기록 지우기</button></div>
+<div id="keybox"><b>운영 열쇠가 없습니다</b><br>추첨과 게임 열고 닫기를 하려면 운영용 주소로 한 번 열거나, 아래에 열쇠를 붙여 넣으세요.<input id="kin" placeholder="운영 열쇠"><button id="ksave">저장</button> <button id="kclose" style="background:#888">닫기</button></div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzya97qZiBv08JMzm7pqaD4pqLIsddRdCfGp3Y1PJh6m6jjUaBCZJT0qq_pfzjfmhMMew/exec';
+var JOIN='https://ebenezer.churchhistory.kr/';
+var qs=new URLSearchParams(location.search),DEMO=qs.get('demo')==='1';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return String(n).padStart(3,'0')}
+var KEY=qs.get('k')||'';try{if(KEY)localStorage.setItem('seire_stage_k',KEY);else KEY=localStorage.getItem('seire_stage_k')||''}catch(e){}
+if(qs.get('k')){history.replaceState(null,'',location.pathname+(DEMO?'?demo=1':''))}
+function post(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()})}
+
+/* 화면 맞추기 */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=$('stage');st.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((innerHeight-1080*s)/2)+'px) scale('+s+')'}
+fit();addEventListener('resize',fit);
+
+/* QR */
+(function(){var q=qrcode(0,'M');q.addData(JOIN);q.make();var n=q.getModuleCount(),c=$('qr'),x=c.getContext('2d'),s=256/n;x.fillStyle='#fff';x.fillRect(0,0,256,256);x.fillStyle='#0a1428';
+  for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(Math.floor(k*s),Math.floor(r*s),Math.ceil(s),Math.ceil(s))})();
+
+/* 돌담 */
+var wall=$('wall'),wx=wall.getContext('2d');
+function hash(a,b){var h=Math.imul(a^0x9e3779b9,374761393)+Math.imul(b+0x632be5ab,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+var shown=0;
+function drawWall(n,goal){var W=984,H=380,cols=Math.max(8,Math.ceil(Math.sqrt(goal*1.4))),rows=Math.ceil(goal/cols),cw=W/cols,rh=Math.min(H/rows,cw*.62),y0=H-rows*rh;
+  wx.clearRect(0,0,W,H);var i=0;
+  for(var r=0;r<rows;r++){var off=(r%2)?cw/2:0,y=H-(r+1)*rh;
+    for(var c=0;c<cols&&i<goal;c++,i++){var x=c*cw-off;if(r%2&&c===0){/* 반쪽 돌 */}
+      var filled=i<n,X=Math.max(0,x)+1.5,Wd=Math.min(W,x+cw)-Math.max(0,x)-3;if(Wd<=0)continue;
+      if(filled){var t=hash(i,3);wx.fillStyle=t<.33?'#efe6d4':t<.66?'#e4d8c2':'#dccdb2';wx.fillRect(X,y+1.5,Wd,rh-3);wx.fillStyle='rgba(255,255,255,.55)';wx.fillRect(X,y+1.5,Wd,1.5)}
+      else{wx.strokeStyle='rgba(244,239,230,.13)';wx.lineWidth=1.5;wx.strokeRect(X+.75,y+2.25,Wd-1.5,rh-4.5)}}}
+  if(n>=goal){wx.fillStyle='rgba(255,214,140,.12)';wx.fillRect(0,y0,W,H-y0)}}
+
+/* 순위 */
+var prevBest={},prevTotal=-1,doneShown=false,B=null;
+function render(b){B=b;$('d-n').textContent=b.total;$('pl').textContent=b.players;$('goal').textContent=b.goal;$('badge').style.display=b.open?'none':'block';$('b-open').textContent=b.open?'게임 닫기 (O)':'게임 열기 (O)';
+  var from=shown,to=b.total;animTot(from,to,b.goal);
+  var k=$('stage').classList.contains('celeb')?1:Math.min(1,b.total/b.goal);$('xl').style.opacity=(.06+.94*Math.pow(k,.8)).toFixed(2);$('xl').classList.toggle('full',k>=1);$('halo').firstChild.style.opacity=(k*.9).toFixed(2);
+  if(prevTotal>=0&&prevTotal<b.goal&&b.total>=b.goal&&!doneShown){doneShown=true;celebrate()}
+  if(prevTotal<0&&b.total>=b.goal)doneShown=true;prevTotal=b.total;
+  var h=b.top.slice(0,8).map(function(r,i){var up=prevBest[r.name]!=null&&r.best>prevBest[r.name];return '<div class="row'+(i===0?' r1':'')+(up?' up':'')+'"><i>'+(i+1)+'</i><b>'+esc(r.name)+'</b><em>'+r.best+'<small>개</small></em></div>'}).join('');
+  $('rows').innerHTML=h||'<div class="empty">QR로 들어와 첫 기록을 남겨 주세요.</div>';
+  b.top.forEach(function(r){prevBest[r.name]=r.best});
+  var f=b.recent&&b.recent[0];$('feed').innerHTML=f?'방금 <b>'+esc(f.name)+'</b> · 돌 '+f.n+'개':'';
+  renderWins(b.wins)}
+var anim=null;
+function animTot(a,b,goal){cancelAnimationFrame(anim);var t0=performance.now(),d=Math.min(1500,Math.max(300,(b-a)*25));
+  (function st(now){var p=Math.min(1,(now-t0)/d),e=1-Math.pow(1-p,3),v=Math.round(a+(b-a)*e);$('tot').textContent=v;drawWall(v,goal);shown=v;if(p<1)anim=requestAnimationFrame(st)})(t0)}
+function celebrate(){var n=B?B.total:0;$('d-n').textContent=n;$('stage').classList.add('celeb');$('done').classList.add('on');pad2();var o=$('xl').style.opacity;$('xl').style.opacity=1;$('xl').classList.add('full');$('halo').firstChild.style.opacity=1;setTimeout(function(){$('done').classList.remove('on');$('stage').classList.remove('celeb');if(B)render(B)},10000)}
+
+/* 추첨 */
+function renderWins(w){$('wins').innerHTML=(w||[]).map(function(x){return '<span class="'+(x.st==='무효'?'void':'')+'"><b>'+pad(x.no)+'</b>'+esc(x.name)+'</span>'}).join('')}
+var drawing=false,lastWin=null;
+function doDraw(){if(drawing)return;if(!$('draw').classList.contains('on'))mode(2);
+  if(!KEY&&!DEMO){askKey();return}
+  drawing=true;$('who').classList.remove('on');$('num').classList.remove('hit');$('dmsg').textContent='';
+  var pool=(B&&B.top||[]).map(function(r){return r.no}),t0=performance.now(),res=null,err=null;
+  var p=DEMO?new Promise(function(r){setTimeout(function(){r({ok:true,no:1+Math.floor(Math.random()*999),name:'시험 참가자'})},600)}):post({action:'draw',key:KEY});
+  p.then(function(r){res=r}).catch(function(){err='연결이 고르지 않습니다. 다시 눌러 주세요.'});
+  var lt=0;(function roll(now){var el=now-t0;if(el<2600||(!res&&!err&&el<15000)){$('num').textContent=pad(1+Math.floor(Math.random()*999));var gap=60+Math.max(0,el-1600)*.12;if(now-lt>gap){lt=now;tick()}requestAnimationFrame(roll);return}
+    drawing=false;
+    if(err||!res||!res.ok){$('num').textContent='---';$('dmsg').textContent=err||(res&&res.error)||'뽑지 못했습니다.';if(res&&res.badKey)askKey();return}
+    $('num').textContent=pad(res.no);$('num').classList.add('hit');chime();$('who').textContent=res.name;$('who').classList.add('on');lastWin=res.no;
+    $('dmsg').textContent='현장에 안 계시면 X 키로 무효 처리 후 다시 뽑습니다';refresh()})(t0)}
+function doVoid(){if(!lastWin||DEMO)return;post({action:'void',no:lastWin,key:KEY}).then(function(r){if(r&&r.ok){$('dmsg').textContent=pad(lastWin)+'번 무효 처리. 스페이스로 다시 뽑습니다.';$('who').classList.remove('on');lastWin=null;refresh()}})}
+function mode(m){$('draw').classList.toggle('on',m===2);$('pod').classList.toggle('on',m===3);if(m===3)podium();if(m===2&&!drawing){$('num').classList.remove('hit');$('who').classList.remove('on');$('num').textContent='000';$('dmsg').textContent='스페이스 키를 누르면 한 분을 뽑습니다'}}
+function toggleOpen(){if(!KEY){askKey();return}if(DEMO)return;var want=!(B&&B.open);if(B)B.open=want;$('badge').style.display=want?'none':'block';$('b-open').textContent=want?'게임 닫기 (O)':'게임 열기 (O)';post({action:'open',open:want,key:KEY}).then(function(r){if(r&&r.badKey)askKey();refresh()})}
+function wipe(){if(!KEY){askKey();return}if(DEMO)return;if(!confirm('참가자·기록·당첨을 모두 지웁니다. 연습 기록을 지울 때만 쓰세요. 지울까요?'))return;post({action:'reset',what:'all',key:KEY}).then(function(r){alert(r&&r.ok?'모두 지웠습니다.':'지우지 못했습니다: '+((r&&r.error)||''));prevBest={};prevTotal=-1;doneShown=false;shown=0;refresh()})}
+
+/* 효과음 (직접 합성, 저작권 없음) */
+var AC=null,SND=true;try{SND=localStorage.getItem('seire_snd')!=='0'}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,v,type){var a=ac();if(!a||!SND)return;var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(v,a.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
+function tick(){tone(1400,0,.045,.08,'triangle')}
+function chime(){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,i*.09,1.6,.16)})}
+function pad2(){[261.63,329.63,392,523.25].forEach(function(f){tone(f,0,4.5,.06)});[783.99,1046.5].forEach(function(f,i){tone(f,.6+i*.4,3,.05)})}
+function toggleSnd(){SND=!SND;try{localStorage.setItem('seire_snd',SND?'1':'0')}catch(e){}$('b-snd').textContent=SND?'소리 켬 (M)':'소리 끔 (M)'}
+$('b-snd').textContent=SND?'소리 켬 (M)':'소리 끔 (M)';
+
+/* 강의 시작 카운트다운: 0이 되면 게임을 닫고 목표 장면을 띄운다 */
+var CD=null;
+function countdown(){if(CD){clearInterval(CD.t);CD=null;$('cd').classList.remove('on','last');return}
+  CD={end:Date.now()+5*60000};$('cd').classList.add('on');cdTick();CD.t=setInterval(cdTick,250)}
+function cdAdj(m){if(!CD)return;CD.end=Math.max(Date.now()+10000,CD.end+m*60000);cdTick()}
+function cdTick(){if(!CD)return;var left=Math.max(0,CD.end-Date.now()),s=Math.ceil(left/1000);$('cdv').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('cd').classList.toggle('last',s<=10);if(s<=10&&s>0&&s!==CD.ls){CD.ls=s;tone(880,0,.12,.07)}
+  if(left<=0){clearInterval(CD.t);CD=null;$('cdv').textContent='00:00';setTimeout(function(){$('cd').classList.remove('on','last')},1500);
+    if(KEY&&!DEMO&&B&&B.open)toggleOpen();mode(1);celebrate()}}
+
+/* 시상대 */
+function podium(){var t=(B&&B.top)||[];[1,2,3].forEach(function(r){var e=$('st'+r),x=t[r-1];e.classList.remove('on');e.querySelector('.col').style.height='0px';
+  e.querySelector('.nm').textContent=x?x.name:'';e.querySelector('.sc2').textContent=x?('돌 '+x.best+'개'):'';});
+  [[3,260,400],[2,330,1300],[1,420,2300]].forEach(function(q){setTimeout(function(){if(!$('pod').classList.contains('on'))return;var e=$('st'+q[0]);if(!t[q[0]-1])return;e.querySelector('.col').style.height=q[1]+'px';e.classList.add('on');q[0]===1?chime():tone(659.25,0,.8,.1)},q[2])})}
+
+/* 목표 바꾸기 */
+function setGoal(){if(!KEY){askKey();return}var g=prompt('함께 쌓을 돌 목표 개수 (지금 '+(B?B.goal:365)+'개)\n참석 10명이 5분 정도 하면 대략 300~500개입니다.',B?B.goal:365);if(g===null)return;g=parseInt(g,10);if(!(g>=10))return;
+  if(DEMO){demoB.goal=g;refresh();return}post({action:'goal',goal:g,key:KEY}).then(function(r){if(r&&r.ok){doneShown=false;prevTotal=-1;refresh()}else alert((r&&r.error)||'바꾸지 못했습니다.')})}
+
+/* 열쇠 */
+function askKey(){$('keybox').style.display='block';$('kin').focus()}
+$('ksave').onclick=function(){KEY=$('kin').value.trim();try{localStorage.setItem('seire_stage_k',KEY)}catch(e){}$('keybox').style.display='none';checkKey()};
+$('kclose').onclick=function(){$('keybox').style.display='none'};
+function checkKey(){var k=$('kst');if(DEMO){k.textContent='연습 모드';k.className='ok';return}
+  if(!KEY){k.textContent='운영 열쇠 없음';k.className='no';return}
+  post({action:'check',key:KEY}).then(function(r){if(r&&r.ok){k.textContent='운영 열쇠 확인됨';k.className='ok'}else{k.textContent='운영 열쇠 틀림';k.className='no'}}).catch(function(){k.textContent='서버 연결 안 됨';k.className='no'})}
+checkKey();
+
+/* 조작 */
+addEventListener('keydown',function(e){if($('keybox').style.display==='block')return;var k=e.key.toLowerCase();
+  if(k==='1')mode(1);else if(k==='2')mode(2);else if(e.code==='Space'){e.preventDefault();doDraw()}else if(k==='x')doVoid();else if(k==='o')toggleOpen();else if(k==='c')celebrate();else if(k==='t')countdown();else if(e.key==='ArrowUp'){e.preventDefault();cdAdj(1)}else if(e.key==='ArrowDown'){e.preventDefault();cdAdj(-1)}else if(k==='p')mode(3);else if(k==='g')setGoal();else if(k==='m')toggleSnd();
+  else if(k==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen()}});
+$('ctl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a');({'1':function(){mode(1)},'2':function(){mode(2)},sp:doDraw,o:toggleOpen,c:celebrate,w:wipe,t:countdown,p:function(){mode(3)},g:setGoal,m:toggleSnd,f:function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen()}})[a]()};
+var hideT;addEventListener('mousemove',function(){$('ctl').classList.add('on');document.body.style.cursor='default';clearTimeout(hideT);hideT=setTimeout(function(){$('ctl').classList.remove('on');document.body.style.cursor='none'},2500)});
+
+/* 갱신 */
+var demoB={ok:true,open:true,goal:365,total:0,players:0,top:[],recent:[],wins:[]},NAMES=['가상 참가자 1','가상 참가자 2','가상 참가자 3','가상 참가자 4','가상 참가자 5','가상 참가자 6','가상 참가자 7'];
+function demoTick(){if(demoB.players<NAMES.length&&Math.random()<.5){demoB.players++;demoB.top.push({name:NAMES[demoB.players-1],no:100+demoB.players*37,best:0})}
+  demoB.top.forEach(function(r){if(Math.random()<.4){var n=Math.floor(5+Math.random()*30);demoB.total+=n;if(n>r.best)r.best=n;demoB.recent=[{name:r.name,n:n}]}});
+  demoB.top.sort(function(a,b){return b.best-a.best});return Promise.resolve(JSON.parse(JSON.stringify(demoB)))}
+function refresh(){return (DEMO?demoTick():post({action:'board'})).then(function(b){if(b&&b.ok)render(b)}).catch(function(){})}
+refresh();setInterval(refresh,DEMO?1800:2500);
+})();
+</script>
+</body>
+</html>
